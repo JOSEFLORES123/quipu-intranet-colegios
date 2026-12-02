@@ -11,7 +11,7 @@
 
 ## 1. El producto
 - **Qué es:** Plataforma web SaaS multi-tenant para colegios privados (intranet escolar) que centraliza la gestión académica, administrativa y la comunicación con la comunidad educativa.
-- **Primer cliente:** Un colegio que necesita su intranet.
+- **Primer cliente:** I.E.P. "Inmaculado Corazón de María" (ficha en `clientes/iep-inmaculado-corazon-de-maria/`, fuera de Git).
 - **Estrategia:** Construir para el primer colegio pero diseñado como producto para revenderlo a otros colegios (nada de código hecho a medida para un solo colegio; todo configurable).
 - **Modelo de cobro:** Implementación + mensualidad. Módulos futuros se venden por separado.
 

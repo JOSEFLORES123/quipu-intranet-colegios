@@ -1,0 +1,9 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="IntranetApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="intranet-backend" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="pe.quiputech.intranet.IntranetApplication" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

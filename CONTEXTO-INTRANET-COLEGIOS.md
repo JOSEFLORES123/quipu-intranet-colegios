@@ -6,7 +6,7 @@
 
 ## Resumen del negocio y stack (del proyecto General)
 - Emprendimiento propio de software (Quipu Tech); trabajo solo por ahora.
-- Stack: Java 21 + Spring Boot 3.x (monolito modular), PostgreSQL, JWT, OpenAPI, Docker; Angular + PrimeNG (PWA).
+- Stack: Java 21 + Spring Boot 4.2 (monolito modular), PostgreSQL, JWT, OpenAPI, Docker; Angular + PrimeNG (PWA).
 - Principio: simple, reutilizable y de bajo costo.
 
 ## 1. El producto
@@ -19,7 +19,7 @@
 
 | Capa | Decisión | Nota |
 |------|----------|------|
-| Backend | Java 21 + Spring Boot 3.x, monolito modular | Backend propio. Sakai NG NO trae backend. |
+| Backend | Java 21 + Spring Boot 4.2, monolito modular | Backend propio. Sakai NG NO trae backend. |
 | Base de datos | PostgreSQL | |
 | API | REST con OpenAPI (contract-first) | Cliente TypeScript generado con openapi-generator |
 | Seguridad | Spring Security + JWT; roles y permisos | Nunca exponer datos de alumnos sin autorización |
@@ -35,7 +35,8 @@
 - Repositorio Git propio inicializado en `INTRANET-COLEGIOS/` (monorepo, rama `main`), desvinculado de PrimeFaces; los assets del submódulo de Sakai quedaron dentro del repo. `clientes/` excluido por .gitignore. Remoto: github.com/JOSEFLORES123/quipu-intranet-colegios (privado). Primer commit subido.
 - `npm audit`: 81 vulnerabilidades. Revisar por severidad y si afectan producción o solo desarrollo; no aplicar `npm audit fix --force` a ciegas.
 - Estilos globales confirmados en angular.json: `src/assets/styles.scss` y `src/assets/tailwind.css`. Layout en `src/assets/layout/`; `src/assets/demo/` es solo de demostración.
-- Backend: no iniciado.
+- Backend: estructura creada en `backend/` — Maven, Spring Boot 4.2.0, Java 21, paquete base `pe.quiputech.intranet`, módulos `auth`, `tenant`, `student` (capas web/application/domain/persistence) y `shared` (config, exception, security). PostgreSQL 17 vía `compose.yaml`, Flyway, JWT con Spring Security OAuth2 Resource Server (Nimbus). Sin código Java aún: Jose lo escribe; Claude diseña y revisa.
+- Idioma del código: inglés. Interfaz: español.
 
 ## 4. Decisiones de arquitectura
 | Tema | Decisión | Estado |

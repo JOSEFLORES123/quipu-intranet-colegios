@@ -37,6 +37,8 @@
 - Estilos globales confirmados en angular.json: `src/assets/styles.scss` y `src/assets/tailwind.css`. Layout en `src/assets/layout/`; `src/assets/demo/` es solo de demostración.
 - Backend: estructura creada en `backend/` — Maven, Spring Boot 4.2.0, Java 21, paquete base `pe.quiputech.intranet`, módulos `auth`, `tenant`, `student` (capas web/application/domain/persistence) y `shared` (config, exception, security). PostgreSQL 17 vía `compose.yaml`, Flyway, JWT con Spring Security OAuth2 Resource Server (Nimbus). Sin código Java aún: Jose lo escribe; Claude diseña y revisa.
 - Idioma del código: inglés. Interfaz: español.
+- Parte 1 lista: IntranetApplication + SecurityConfig (stateless, CSRF off, 401 vía HttpStatusEntryPoint, /actuator/health público).
+- Parte 2 lista: migración V1 con tablas `tenant` y `app_user` (UUID, email único por tenant, roles ADMIN/TEACHER/STAFF/GUARDIAN, password_hash BCrypt).
 
 ## 4. Decisiones de arquitectura
 | Tema | Decisión | Estado |
@@ -44,8 +46,8 @@
 | Arquitectura | Monolito modular | Definido |
 | Frontend base | Sakai NG + PrimeNG | Definido |
 | Multi-tenant | Un colegio por subdominio (colegio1.tuapp.pe), logo y colores configurables desde BD | Propuesto |
-| Estrategia de datos multi-tenant | (columna tenant_id / schema por colegio) | Pendiente |
-| Roles | Admin, Docente, Administrativo, Apoderado (¿Alumno?) | Por confirmar |
+| Estrategia de datos multi-tenant | Columna `tenant_id` en esquema compartido; toda consulta filtra por colegio | Definido |
+| Roles | ADMIN, TEACHER, STAFF, GUARDIAN (un rol por usuario en el MVP; ¿alumno?) | Definido para MVP |
 | Tailwind | Tailwind 4 vía tailwindcss-primeui (ya incluido en Sakai) | Confirmado |
 
 ## 5. Módulos (roadmap)
@@ -87,7 +89,7 @@ INTRANET-COLEGIOS/
 - [ ] Clasificar las vulnerabilidades de `npm audit`
 - [ ] Definir tema/colores (estilos globales ya ubicados)
 - [ ] Definir matriz de roles y permisos
-- [ ] Definir estrategia multi-tenant en BD
+- [x] Definir estrategia multi-tenant en BD
 - [ ] Privacidad: quién accede a qué datos de alumnos y cuánto tiempo se guardan
 - [ ] Ambientes, variables de configuración, despliegue y respaldos
 

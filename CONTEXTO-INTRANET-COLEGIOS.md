@@ -32,7 +32,7 @@
 
 ## 3. Estado actual
 - Sakai NG ubicado en `frontend/`. Versiones confirmadas en package.json: Angular 21, PrimeNG 21.0.2, @primeuix/themes 2, Tailwind CSS 4.1 + tailwindcss-primeui 0.6, TypeScript 5.9.
-- Repositorio Git propio inicializado en `INTRANET-COLEGIOS/` (monorepo, rama `main`), desvinculado de PrimeFaces; los assets del submódulo de Sakai quedaron dentro del repo. `clientes/` excluido por .gitignore. Falta primer commit y remoto en GitHub.
+- Repositorio Git propio inicializado en `INTRANET-COLEGIOS/` (monorepo, rama `main`), desvinculado de PrimeFaces; los assets del submódulo de Sakai quedaron dentro del repo. `clientes/` excluido por .gitignore. Remoto: github.com/JOSEFLORES123/quipu-intranet-colegios (privado). Primer commit subido.
 - `npm audit`: 81 vulnerabilidades. Revisar por severidad y si afectan producción o solo desarrollo; no aplicar `npm audit fix --force` a ciegas.
 - Estilos globales confirmados en angular.json: `src/assets/styles.scss` y `src/assets/tailwind.css`. Layout en `src/assets/layout/`; `src/assets/demo/` es solo de demostración.
 - Backend: no iniciado.
@@ -80,7 +80,7 @@ INTRANET-COLEGIOS/
 ## 7. Pendientes técnicos
 - [x] Ubicar el código de Sakai NG dentro de `frontend/`
 - [x] Desvincular del remoto de PrimeFaces e inicializar repositorio propio
-- [ ] Primer commit y push a repo privado en GitHub (quipu-intranet-colegios)
+- [x] Primer commit y push a repo privado en GitHub (quipu-intranet-colegios)
 - [ ] Limpiar las páginas demo de Sakai que no se usarán
 - [ ] Confirmar versión de Node y comandos de ejecución
 - [ ] Clasificar las vulnerabilidades de `npm audit`

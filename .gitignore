@@ -1,0 +1,22 @@
+# Documentos de clientes (contratos, datos) — nunca al repo
+clientes/
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Backend (Java / Maven / Gradle)
+backend/target/
+backend/build/
+backend/.gradle/
+*.log
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
